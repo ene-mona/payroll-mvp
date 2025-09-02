@@ -1,0 +1,18 @@
+plugins {
+  id 'java-library'            // exposes 'api' for transitive deps
+}
+
+repositories { mavenCentral() }
+
+dependencies {
+  // gives you Spring annotations, logging, etc. in common code
+  api 'org.springframework.boot:spring-boot-starter'
+  testImplementation 'org.springframework.boot:spring-boot-starter-test'
+}
+
+java {
+  // optional—root already sets this; harmless to keep
+  toolchain { languageVersion = JavaLanguageVersion.of(21) }
+}
+
+test { useJUnitPlatform() }

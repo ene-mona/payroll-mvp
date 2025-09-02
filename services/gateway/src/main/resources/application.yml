@@ -1,0 +1,30 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: gateway
+  cloud:
+    gateway:
+      mvc:
+        routes:
+          - id: org
+            uri: http://localhost:8081
+            predicates:
+              - Path=/api/org/**
+          - id: employee
+            uri: http://localhost:8082
+            predicates:
+              - Path=/api/employee/**
+          - id: payroll
+            uri: http://localhost:8083
+            predicates:
+              - Path=/api/payroll/**
+          - id: payment
+            uri: http://localhost:8084
+            predicates:
+              - Path=/api/payment/**
+          - id: reporting
+            uri: http://localhost:8085
+            predicates:
+              - Path=/api/report/**

@@ -1,0 +1,7 @@
+[Browser (Admin/ESS)] -- OIDC (Keycloak) --> [gateway] -- JWT -->
+  /api/org       -> [org-service]
+  /api/emp       -> [employee-service]
+  /api/payroll   -> [payroll-service] --(event: PayrollPaymentRequested)--> [payment-service] -- Remita API -->
+                                                                                                  <-- Remita Webhook -- [payment-service]
+                                                                                          (event: PaymentStatusUpdated)--> [payroll-service],[reporting-service]
+  /api/report    -> [reporting-service]

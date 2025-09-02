@@ -1,0 +1,8 @@
+rootProject.name = 'payroll-mvp'
+include 'platform-common'
+include 'services:gateway'
+include 'services:org-service'
+include 'services:employee-service'
+include 'services:payroll-service'
+include 'services:payment-service'
+include 'services:reporting-service'
